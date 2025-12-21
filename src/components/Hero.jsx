@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { FaGithub, FaLinkedin, FaEnvelope, FaPhone } from 'react-icons/fa'
 // Profile image - add your image to public/profile.jpg or src/assets/profile.jpg
-const profileImage = '../public/profile4.jpeg'
+const profileImage = '/profile4.png'
 
 const Hero = () => {
   const socialLinks = [
