@@ -2,214 +2,236 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
 import emailjs from 'emailjs-com'
-import { FaGithub, FaLinkedin, FaEnvelope, FaPhone, FaFileDownload, FaCheckCircle, FaTimesCircle, FaSpinner } from 'react-icons/fa'
+import {
+  FaGithub,
+  FaLinkedin,
+  FaEnvelope,
+  FaPhone,
+  FaWhatsapp,
+  FaFileDownload,
+  FaCheckCircle,
+  FaTimesCircle,
+  FaSpinner,
+} from 'react-icons/fa'
+
+const ease = [0.22, 1, 0.36, 1]
+
+const configEmail = {
+  serviceKey: 'service_nt84q5j',
+  template: 'template_5h25kto',
+  publicKey: 'xTXRnOySEMsber2Wa',
+}
+
+const socialLinks = [
+  { icon: FaGithub, href: 'https://github.com/GaneshMaran21', label: 'GitHub' },
+  { icon: FaLinkedin, href: 'https://linkedin.com/in/ganesh-s-b362b733a', label: 'LinkedIn' },
+  { icon: FaEnvelope, href: 'mailto:ganesh6kumaran@gmail.com', label: 'Email' },
+  { icon: FaPhone, href: 'tel:+918903835974', label: 'Phone' },
+  {
+    icon: FaWhatsapp,
+    href: 'https://wa.me/918903835974',
+    label: 'WhatsApp',
+  },
+]
+
+const inputClass =
+  'w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 font-sans text-white placeholder:text-noir-muted focus:border-[#38bdf8]/50 focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/20 transition-all'
 
 const Contact = () => {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: false, amount: 0.2 })
+  const isInView = useInView(ref, { once: false, amount: 0.12 })
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState('')
-  const configEmail={
-    serviceKey:"service_nt84q5j",
-    template:"template_5h25kto",
-    publicKey:"xTXRnOySEMsber2Wa"
 
-}
   const handleSubmit = async (e) => {
     e.preventDefault()
     setStatus('sending')
 
     try {
-      // You'll need to set up EmailJS service ID, template ID, and public key
       await emailjs.send(
-        configEmail?.serviceKey, // Replace with your EmailJS service ID
-        configEmail?.template, // Replace with your EmailJS template ID
+        configEmail.serviceKey,
+        configEmail.template,
         {
+          // Match common EmailJS template variable names
           from_name: formData.name,
+          name: formData.name,
+          user_name: formData.name,
           from_email: formData.email,
+          email: formData.email,
+          user_email: formData.email,
+          reply_to: formData.email,
           message: formData.message,
         },
-        configEmail?.publicKey // Replace with your EmailJS public key
+        configEmail.publicKey
       )
       setStatus('success')
       setFormData({ name: '', email: '', message: '' })
       setTimeout(() => setStatus(''), 3000)
-    } catch (error) {
+    } catch {
       setStatus('error')
       setTimeout(() => setStatus(''), 3000)
     }
   }
 
-  const socialLinks = [
-    { icon: FaGithub, href: 'https://github.com/GaneshMaran21', label: 'GitHub', color: 'hover:text-gray-300' },
-    { icon: FaLinkedin, href: 'http://linkedin.com/in/ganesh-s-b362b733a', label: 'LinkedIn', color: 'hover:text-blue-400' },
-    { icon: FaEnvelope, href: 'mailto:ganesh6kumaran@gmail.com', label: 'Email', color: 'hover:text-red-400' },
-    { icon: FaPhone, href: 'tel:8903835974', label: 'Phone', color: 'hover:text-green-400' },
-  ]
-
   return (
-    <section id="contact" className="min-h-screen py-20 px-6">
-      <div ref={ref} className="container mx-auto max-w-6xl">
-        <motion.h2
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.8 }}
-          className="text-4xl md:text-5xl font-bold mb-16 text-center gradient-text"
+    <section
+      id="contact"
+      className="relative min-h-screen overflow-hidden bg-noir-bg px-6 py-24"
+    >
+      <div
+        className="pointer-events-none absolute -right-24 top-1/4 h-[400px] w-[400px] rounded-full opacity-[0.05]"
+        style={{ background: 'radial-gradient(circle, #60a5fa, transparent 70%)' }}
+        aria-hidden
+      />
+
+      <div ref={ref} className="relative z-10 mx-auto max-w-6xl">
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          transition={{ duration: 0.6, ease }}
+          className="mb-3 font-sans text-[11px] font-semibold uppercase tracking-[0.32em] text-noir-cream/75"
         >
-          Get In Touch
+          Reach out
+        </motion.p>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 18 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ delay: 0.08, duration: 0.7, ease }}
+          className="mb-12 font-sans text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[0.95] tracking-tight text-white"
+        >
+          Get In <span className="text-[#38bdf8]">Touch</span>
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Contact Info */}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-            transition={{ duration: 0.8 }}
-            className="glass rounded-3xl p-8"
+            initial={{ opacity: 0, x: -28 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -28 }}
+            transition={{ delay: 0.15, duration: 0.75, ease }}
+            className="rounded-3xl border border-white/10 bg-[#050505]/40 p-8"
           >
-            <h3 className="text-2xl font-bold mb-6 text-white">Let's Connect</h3>
-            <p className="text-gray-300 mb-8 leading-relaxed">
-              I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out!
+            <h3 className="mb-4 font-sans text-2xl font-bold text-white">Let&apos;s Connect</h3>
+            <p className="mb-8 font-sans text-[0.98rem] leading-relaxed text-noir-muted">
+              Open to AI/LLM engineering roles, full-stack product work, and collaborations on MCP
+              servers, agent systems, and production LLM integrations.
             </p>
 
-            {/* Social Links */}
-            <div className="space-y-4 mb-8">
-              {socialLinks.map(({ icon: Icon, href, label, color }, index) => (
+            <div className="mb-8 space-y-3">
+              {socialLinks.map(({ icon: Icon, href, label }, index) => (
                 <motion.a
                   key={label}
                   href={href}
                   target={href.startsWith('mailto:') || href.startsWith('tel:') ? '_self' : '_blank'}
                   rel="noopener noreferrer"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                  transition={{ delay: 0.2 + index * 0.1, duration: 0.5 }}
-                  whileHover={{ scale: 1.05, x: 10 }}
-                  className={`flex items-center gap-4 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors ${color} text-gray-300`}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }}
+                  transition={{ delay: 0.22 + index * 0.06, duration: 0.5, ease }}
+                  whileHover={{ x: 4, borderColor: 'rgba(56, 189, 248, 0.4)' }}
+                  className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 font-sans text-noir-cream transition hover:bg-[#38bdf8]/[0.06] hover:text-white"
                 >
-                  <Icon className="text-2xl" />
-                  <span className="text-lg">{label}</span>
+                  <Icon className="text-xl text-[#38bdf8]" />
+                  <span className="font-medium">{label}</span>
                 </motion.a>
               ))}
             </div>
 
-            {/* Resume Download */}
             <motion.a
-              href="/resume/Ganesh CV  2025.pdf"
+              href="/resume/Ganesh%20CV%20%202025.pdf"
               download="Ganesh_Kumaran_Resume.pdf"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ delay: 0.6, duration: 0.5 }}
-              whileHover={{ scale: 1.05 }}
-              className="flex items-center justify-center gap-3 w-full px-6 py-4 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold hover:shadow-lg transition-all"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-ice to-steel px-6 py-3.5 font-sans text-sm font-semibold text-noir-bg shadow-[0_0_24px_rgba(125,211,252,0.22)] transition hover:brightness-110"
             >
-              <FaFileDownload /> Download Resume
+              <FaFileDownload />
+              Download Resume
             </motion.a>
           </motion.div>
 
-          {/* Contact Form */}
           <motion.form
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, x: 28 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 28 }}
+            transition={{ delay: 0.15, duration: 0.75, ease }}
             onSubmit={handleSubmit}
-            className="glass rounded-3xl p-8"
+            className="rounded-3xl border border-white/10 bg-[#050505]/40 p-8"
           >
-            <h3 className="text-2xl font-bold mb-6 text-white">Send Message</h3>
-            
-            <div className="space-y-4 mb-6">
+            <h3 className="mb-6 font-sans text-2xl font-bold text-white">Send Message</h3>
+
+            <div className="mb-6 space-y-4">
               <div>
-                <label htmlFor="name" className="block text-gray-300 mb-2">Name</label>
+                <label htmlFor="name" className="mb-2 block font-sans text-sm font-medium text-noir-cream/90">
+                  Name
+                </label>
                 <input
                   type="text"
                   id="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 transition-all"
-                  placeholder="Your Name"
+                  className={inputClass}
+                  placeholder="Your name"
                 />
               </div>
               <div>
-                <label htmlFor="email" className="block text-gray-300 mb-2">Email</label>
+                <label htmlFor="email" className="mb-2 block font-sans text-sm font-medium text-noir-cream/90">
+                  Email
+                </label>
                 <input
                   type="email"
                   id="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   required
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 transition-all"
-                  placeholder="your.email@example.com"
+                  className={inputClass}
+                  placeholder="you@email.com"
                 />
               </div>
               <div>
-                <label htmlFor="message" className="block text-gray-300 mb-2">Message</label>
+                <label htmlFor="message" className="mb-2 block font-sans text-sm font-medium text-noir-cream/90">
+                  Message
+                </label>
                 <textarea
                   id="message"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   required
                   rows="6"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 transition-all resize-none"
-                  placeholder="Your message..."
+                  className={`${inputClass} resize-none`}
+                  placeholder="Tell me about the role or project..."
                 />
               </div>
             </div>
 
-            {/* Status Notification */}
             <AnimatePresence>
               {status && (
                 <motion.div
-                  initial={{ opacity: 0, y: -20, scale: 0.9 }}
+                  initial={{ opacity: 0, y: -12, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -20, scale: 0.9 }}
-                  transition={{ duration: 0.3 }}
-                  className={`mb-4 p-4 rounded-xl flex items-center gap-3 ${
+                  exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                  transition={{ duration: 0.25 }}
+                  className={`mb-4 flex items-center gap-3 rounded-xl border p-4 font-sans text-sm ${
                     status === 'success'
-                      ? 'bg-green-500/20 border border-green-400/50'
+                      ? 'border-green-400/40 bg-green-500/10 text-green-300'
                       : status === 'error'
-                      ? 'bg-red-500/20 border border-red-400/50'
-                      : 'bg-blue-500/20 border border-blue-400/50'
+                        ? 'border-red-400/40 bg-red-500/10 text-red-300'
+                        : 'border-[#38bdf8]/30 bg-[#38bdf8]/10 text-[#7dd3fc]'
                   }`}
                 >
                   {status === 'sending' && (
                     <>
-                      <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-                      >
-                        <FaSpinner className="text-blue-400 text-xl" />
-                      </motion.div>
-                      <span className="text-blue-300 font-medium">Sending your message...</span>
+                      <FaSpinner className="animate-spin text-lg" />
+                      <span>Sending your message...</span>
                     </>
                   )}
                   {status === 'success' && (
                     <>
-                      <motion.div
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-                      >
-                        <FaCheckCircle className="text-green-400 text-2xl" />
-                      </motion.div>
-                      <div>
-                        <p className="text-green-300 font-semibold">Message Sent Successfully!</p>
-                        <p className="text-green-400/80 text-sm">I'll get back to you soon.</p>
-                      </div>
+                      <FaCheckCircle className="text-lg text-green-400" />
+                      <span>Message sent — I&apos;ll get back to you soon.</span>
                     </>
                   )}
                   {status === 'error' && (
                     <>
-                      <motion.div
-                        initial={{ scale: 0, rotate: -180 }}
-                        animate={{ scale: 1, rotate: 0 }}
-                        transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-                      >
-                        <FaTimesCircle className="text-red-400 text-2xl" />
-                      </motion.div>
-                      <div>
-                        <p className="text-red-300 font-semibold">Failed to Send Message</p>
-                        <p className="text-red-400/80 text-sm">Please try again or contact me directly.</p>
-                      </div>
+                      <FaTimesCircle className="text-lg text-red-400" />
+                      <span>Failed to send. Please try again or email directly.</span>
                     </>
                   )}
                 </motion.div>
@@ -219,27 +241,24 @@ const Contact = () => {
             <motion.button
               type="submit"
               disabled={status === 'sending'}
-              whileHover={status !== 'sending' ? { scale: 1.05 } : {}}
-              whileTap={status !== 'sending' ? { scale: 0.95 } : {}}
-              className={`w-full px-6 py-4 rounded-xl text-white font-semibold hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 ${
-                status === 'success'
-                  ? 'bg-gradient-to-r from-green-500 to-emerald-500'
-                  : status === 'error'
-                  ? 'bg-gradient-to-r from-red-500 to-rose-500'
-                  : 'bg-gradient-to-r from-blue-500 to-purple-500'
-              }`}
+              whileHover={status !== 'sending' ? { scale: 1.02 } : {}}
+              whileTap={status !== 'sending' ? { scale: 0.98 } : {}}
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-ice to-steel px-6 py-3.5 font-sans text-sm font-semibold text-noir-bg shadow-[0_0_24px_rgba(125,211,252,0.22)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {status === 'sending' ? (
                 <>
-                  <FaSpinner className="animate-spin" /> Sending...
+                  <FaSpinner className="animate-spin" />
+                  Sending...
                 </>
               ) : status === 'success' ? (
                 <>
-                  <FaCheckCircle /> Message Sent!
+                  <FaCheckCircle />
+                  Sent!
                 </>
               ) : status === 'error' ? (
                 <>
-                  <FaTimesCircle /> Try Again
+                  <FaTimesCircle />
+                  Try Again
                 </>
               ) : (
                 'Send Message'
@@ -247,10 +266,15 @@ const Contact = () => {
             </motion.button>
           </motion.form>
         </div>
+
+        <footer className="mt-20 border-t border-white/5 pt-8 text-center">
+          <p className="font-sans text-sm text-noir-muted">
+            © {new Date().getFullYear()} Ganesh Kumaran S · Full Stack AI Engineer
+          </p>
+        </footer>
       </div>
     </section>
   )
 }
 
 export default Contact
-

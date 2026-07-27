@@ -3,12 +3,7 @@ import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 import {
   SiReact,
-  SiJavascript,
   SiTypescript,
-  SiHtml5,
-  SiCss3,
-  SiBootstrap,
-  SiAntdesign,
   SiNodedotjs,
   SiNestjs,
   SiExpress,
@@ -21,131 +16,215 @@ import {
   SiRedis,
   SiAmazonaws,
   SiSentry,
-  SiTwilio,
   SiTailwindcss,
 } from 'react-icons/si'
+import { FaBrain, FaCube, FaServer, FaTools, FaRocket, FaCheckCircle } from 'react-icons/fa'
 
 const Skills = () => {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: false, amount: 0.2 })
 
-  const skillCategories = [
+  const buckets = [
     {
-      title: 'Frontend',
-      skills: [
-        { name: 'React.js', icon: SiReact, color: 'text-cyan-400' },
-        { name: 'React Native', icon: SiReact, color: 'text-cyan-400' },
-        { name: 'JavaScript', icon: SiJavascript, color: 'text-yellow-400' },
-        { name: 'TypeScript', icon: SiTypescript, color: 'text-blue-500' },
-        { name: 'HTML', icon: SiHtml5, color: 'text-orange-400' },
-        { name: 'CSS', icon: SiCss3, color: 'text-blue-400' },
-        { name: 'Bootstrap', icon: SiBootstrap, color: 'text-purple-400' },
-        { name: 'Ant Design', icon: SiAntdesign, color: 'text-blue-500' },
-        { name: 'Tailwind CSS', icon: SiTailwindcss, color: 'text-cyan-400' },
+      title: 'LLM & Agent Systems',
+      icon: FaBrain,
+      chips: [
+        { name: 'LLM Integration', detail: 'Tooling + reliability' },
+        { name: 'Agentic Workflows', detail: 'Multi-step reasoning' },
+        { name: 'Tool Calling', detail: 'Models that act' },
+        { name: 'Context Orchestration', detail: 'Good prompts, real context' },
       ],
     },
     {
-      title: 'Backend',
-      skills: [
-        { name: 'Node.js', icon: SiNodedotjs, color: 'text-green-400' },
-        { name: 'NestJS', icon: SiNestjs, color: 'text-red-400' },
-        { name: 'Express.js', icon: SiExpress, color: 'text-gray-400' },
-        { name: 'MongoDB', icon: SiMongodb, color: 'text-green-500' },
-        { name: 'SQL', icon: SiMysql, color: 'text-blue-400' },
-        { name: 'REST API', icon: SiExpress, color: 'text-indigo-400' },
+      title: 'MCP Tool Servers',
+      icon: FaServer,
+      chips: [
+        { name: 'MCP Servers', detail: 'Built & published' },
+        { name: 'Dynamic Tools', detail: 'Composable providers' },
+        { name: 'Agent Tooling', detail: 'Runtime-ready capabilities' },
+        { name: 'Integration Contracts', detail: 'Predictable interfaces' },
       ],
     },
     {
-      title: 'State & Data',
-      skills: [
-        { name: 'Redux', icon: SiRedux, color: 'text-purple-400' },
-        { name: 'Redux Saga', icon: SiRedux, color: 'text-purple-500' },
+      title: 'Product Engineering',
+      icon: FaCube,
+      chips: [
+        { name: 'React', detail: 'Interfaces that ship' },
+        { name: 'React Native', detail: 'Cross-platform UX' },
+        { name: 'TypeScript', detail: 'Maintainable systems' },
+        { name: 'NestJS', detail: 'Backend architecture' },
+        { name: 'Node.js', detail: 'Production services' },
+        { name: 'MongoDB', detail: 'Data modeling' },
+        { name: 'SQL', detail: 'Query + reporting' },
+        { name: 'REST APIs', detail: 'Clean endpoints' },
+        { name: 'Redux', detail: 'State at scale' },
+        { name: 'Tailwind CSS', detail: 'Fast UI delivery' },
       ],
+      techIcons: {
+        React: SiReact,
+        'React Native': SiReact,
+        TypeScript: SiTypescript,
+        NestJS: SiNestjs,
+        'Node.js': SiNodedotjs,
+        MongoDB: SiMongodb,
+        SQL: SiMysql,
+        'REST APIs': SiExpress,
+        Redux: SiRedux,
+        'Tailwind CSS': SiTailwindcss,
+      },
     },
     {
-      title: 'Tools',
-      skills: [
-        { name: 'Git', icon: SiGit, color: 'text-orange-400' },
-        { name: 'GitHub', icon: SiGithub, color: 'text-gray-300' },
-        { name: 'Postman', icon: SiPostman, color: 'text-orange-500' },
-        { name: 'Redis', icon: SiRedis, color: 'text-red-500' },
-        { name: 'AWS', icon: SiAmazonaws, color: 'text-orange-400' },
-        { name: 'Sentry', icon: SiSentry, color: 'text-purple-400' },
-        { name: 'Twilio', icon: SiTwilio, color: 'text-red-400' },
+      title: 'Deploy & Observability',
+      icon: FaRocket,
+      chips: [
+        { name: 'AWS', detail: 'Hosting + infrastructure' },
+        { name: 'Vercel', detail: 'Frontend deployments' },
+        { name: 'Render', detail: 'App hosting' },
+        { name: 'Sentry', detail: 'Error tracking' },
+        { name: 'Redis', detail: 'Caching + queues' },
+        { name: 'Postman', detail: 'API verification' },
+        { name: 'Git / GitHub', detail: 'Collaboration' },
+        { name: 'Production-minded', detail: 'Reliability-first' },
       ],
+      techIcons: {
+        AWS: SiAmazonaws,
+        Sentry: SiSentry,
+        Redis: SiRedis,
+        Postman: SiPostman,
+        'Git / GitHub': SiGithub,
+      },
     },
   ]
 
   const softSkills = [
-    'Problem Solving',
-    'Adaptability',
-    'Clean Code Mindset',
-    'Team Collaboration',
+    'System design mindset',
+    'Evaluation & debugging',
+    'Clean integration work',
+    'Communication with product teams',
   ]
 
   return (
-    <section id="skills" className="min-h-screen py-20 px-6">
-      <div ref={ref} className="container mx-auto max-w-7xl">
-        <motion.h2
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.8 }}
-          className="text-4xl md:text-5xl font-bold mb-16 text-center gradient-text"
+    <section id="skills" className="relative min-h-screen py-24 px-6 bg-noir-bg overflow-hidden">
+      <div className="pointer-events-none absolute -top-40 right-0 h-[520px] w-[520px] opacity-[0.05]" aria-hidden>
+        <div className="h-full w-full rounded-full bg-gradient-to-r from-ice/40 to-steel/20 blur-3xl" />
+      </div>
+
+      <div ref={ref} className="relative z-10 mx-auto max-w-6xl">
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          transition={{ duration: 0.6 }}
+          className="mb-3 font-sans text-[11px] font-semibold uppercase tracking-[0.32em] text-noir-cream/75"
         >
-          Skills & Expertise
+          What I build
+        </motion.p>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 18 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ delay: 0.1, duration: 0.7 }}
+          className="font-sans text-[clamp(2.3rem,4.4vw,3.4rem)] font-bold leading-[0.95] tracking-tight text-white mb-10"
+        >
+          Skills & Capabilities <span className="text-ice">at scale</span>
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          {skillCategories.map((category, categoryIndex) => (
-            <motion.div
-              key={category.title}
-              initial={{ opacity: 0, y: 50, rotateX: -15 }}
-              animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 50, rotateX: -15 }}
-              transition={{ delay: categoryIndex * 0.2, duration: 0.8 }}
-              className="glass rounded-3xl p-8"
-            >
-              <h3 className="text-2xl font-bold mb-6 text-blue-400">{category.title}</h3>
-              <div className="grid grid-cols-3 gap-4">
-                {category.skills.map((skill, index) => {
-                  const Icon = skill.icon
-                  return (
-                    <motion.div
-                      key={skill.name}
-                      initial={{ opacity: 0, scale: 0 }}
-                      animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }}
-                      transition={{ delay: categoryIndex * 0.2 + index * 0.1, duration: 0.5 }}
-                      whileHover={{ scale: 1.1, rotate: 5 }}
-                      className="flex flex-col items-center p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors cursor-pointer"
-                    >
-                      <Icon className={`text-4xl ${skill.color} mb-2`} />
-                      <span className="text-sm text-center text-gray-300">{skill.name}</span>
-                    </motion.div>
-                  )
-                })}
-              </div>
-            </motion.div>
-          ))}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+          {buckets.map((b, idx) => {
+            const Icon = b.icon
+            const techIcons = b.techIcons || {}
+
+            return (
+              <motion.div
+                key={b.title}
+                initial={{ opacity: 0, y: 24 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+                transition={{ delay: idx * 0.06, duration: 0.7 }}
+                className="rounded-3xl border border-white/10 bg-[#050505]/35 p-8"
+              >
+                <div className="mb-6 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#38bdf8]/8 border border-[#38bdf8]/20">
+                      <Icon className="text-[#38bdf8] text-lg" />
+                    </div>
+                    <h3 className="font-sans text-xl font-bold text-white">{b.title}</h3>
+                  </div>
+                  <div className="h-px flex-1 bg-gradient-to-r from-[#38bdf8]/0 via-[#38bdf8]/20 to-transparent" />
+                </div>
+
+                <div className="grid grid-cols-1 gap-3">
+                  {b.chips.map((c, chipIdx) => {
+                    const IconChip = techIcons[c.name]
+                    return (
+                      <motion.div
+                        key={c.name}
+                        initial={{ opacity: 0, x: -8 }}
+                        animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -8 }}
+                        transition={{ delay: idx * 0.06 + chipIdx * 0.04, duration: 0.45 }}
+                        whileHover={{
+                          y: -3,
+                          scale: 1.01,
+                          borderColor: 'rgba(56, 189, 248, 0.45)',
+                          boxShadow: '0 8px 28px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(125, 211, 252, 0.08)',
+                        }}
+                        whileTap={{ scale: 0.98 }}
+                        className="group flex cursor-default items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 transition-colors duration-300 hover:bg-[#38bdf8]/[0.07]"
+                      >
+                        <motion.div
+                          whileHover={{ scale: 1.12, rotate: 4 }}
+                          transition={{ type: 'spring', stiffness: 400, damping: 18 }}
+                          className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#38bdf8]/20 bg-[#38bdf8]/6 text-[#38bdf8] transition-colors duration-300 group-hover:border-[#38bdf8]/50 group-hover:bg-[#38bdf8]/15 group-hover:shadow-[0_0_14px_rgba(56,189,248,0.25)]"
+                        >
+                          {IconChip ? <IconChip className="text-sm" /> : <FaTools className="text-sm" />}
+                        </motion.div>
+                        <div className="min-w-0">
+                          <div className="font-sans text-sm font-semibold text-noir-cream transition-colors duration-300 group-hover:text-[#7dd3fc]">
+                            {c.name}
+                          </div>
+                          <div className="font-sans text-xs text-noir-muted leading-relaxed transition-colors duration-300 group-hover:text-noir-cream/75">
+                            {c.detail}
+                          </div>
+                        </div>
+                        <motion.span
+                          aria-hidden
+                          className="ml-auto mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#38bdf8] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                          animate={{ scale: [1, 1.3, 1] }}
+                          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                        />
+                      </motion.div>
+                    )
+                  })}
+                </div>
+              </motion.div>
+            )
+          })}
         </div>
 
-        {/* Soft Skills */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="glass rounded-3xl p-8"
+          initial={{ opacity: 0, y: 16 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          transition={{ delay: 0.18, duration: 0.65 }}
+          className="mt-10"
         >
-          <h3 className="text-2xl font-bold mb-6 text-purple-400">Soft Skills</h3>
-          <div className="flex flex-wrap gap-4">
-            {softSkills.map((skill, index) => (
+          <p className="mb-4 font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-noir-cream/70">
+            How I work
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
+            {softSkills.map((s, i) => (
               <motion.div
-                key={skill}
-                initial={{ opacity: 0, scale: 0 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }}
-                transition={{ delay: 0.8 + index * 0.1, duration: 0.5 }}
-                whileHover={{ scale: 1.05 }}
-                className="px-6 py-3 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-400/30 text-gray-300 font-medium"
+                key={s}
+                initial={{ opacity: 0, x: -8 }}
+                animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -8 }}
+                transition={{ delay: 0.22 + i * 0.06, duration: 0.45 }}
+                className="flex items-center gap-2.5"
               >
-                {skill}
+                <FaCheckCircle className="shrink-0 text-sm text-[#38bdf8]/80" />
+                <span className="font-sans text-sm text-noir-cream/90">{s}</span>
+                {i < softSkills.length - 1 && (
+                  <span
+                    className="ml-3 hidden h-1 w-1 rounded-full bg-[#38bdf8]/40 sm:inline-block"
+                    aria-hidden
+                  />
+                )}
               </motion.div>
             ))}
           </div>
