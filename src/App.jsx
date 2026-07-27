@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import Navbar from './components/Navbar'
+import CursorFx from './components/CursorFx'
 import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
@@ -34,6 +35,7 @@ function App() {
 
   return (
     <div className="min-h-screen">
+      <CursorFx />
       <Navbar activeSection={activeSection} />
       <Hero />
       <About />
@@ -47,4 +49,3 @@ function App() {
 }
 
 export default App
-

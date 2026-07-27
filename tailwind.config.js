@@ -8,21 +8,34 @@ export default {
     extend: {
       colors: {
         dark: {
-          primary: '#0a0e27',
-          secondary: '#1a1f3a',
-          tertiary: '#252b4d',
+          primary: '#050505',
+          secondary: '#111111',
+          tertiary: '#1a1a1a',
+        },
+        noir: {
+          bg: '#050505',
+          cream: '#f2efe8',
+          muted: '#b8b4ae',
+          warm: '#d4c9b8',
+        },
+        ice: {
+          DEFAULT: '#7dd3fc',
+          bright: '#bae6fd',
+        },
+        steel: {
+          DEFAULT: '#60a5fa',
         },
         accent: {
-          blue: '#4f9cf9',
-          purple: '#8b5cf6',
-          cyan: '#06b6d4',
+          blue: '#60a5fa',
+          purple: '#7dd3fc',
+          cyan: '#7dd3fc',
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Manrope', 'system-ui', 'sans-serif'],
+        script: ['Alex Brush', 'cursive'],
       },
     },
   },
   plugins: [],
 }
-
