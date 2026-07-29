@@ -136,7 +136,7 @@ const Contact = () => {
             </div>
 
             <motion.a
-              href="/resume/Ganesh%20CV%20%202025.pdf"
+              href="/resume/Ganesh_Kumaran_Resume_2026.pdf"
               download="Ganesh_Kumaran_Resume.pdf"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
