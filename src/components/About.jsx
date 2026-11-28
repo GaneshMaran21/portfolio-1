@@ -89,6 +89,10 @@ const About = () => {
             {' '}and MCP. I deploy and maintain products on{' '}
             <span className="font-medium text-noir-cream">AWS, Vercel, Render</span>
             {' '}— whatever the project needs — from zero to production.
+            {' '}I also hold the{' '}
+            <a href="#education" className="font-medium text-[#38bdf8] underline underline-offset-4">
+              AWS Certified Developer – Associate and Microsoft Certified: Azure AI Fundamentals certifications
+            </a>.
           </p>
           <p>
             What drives me is the ability to{' '}
