@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { FaGraduationCap, FaAws } from 'react-icons/fa'
+import { FaGraduationCap, FaAws, FaMicrosoft } from 'react-icons/fa'
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -18,20 +18,22 @@ const certifications = [
   {
     title: 'AWS Certified Developer – Associate',
     provider: 'Amazon Web Services',
-    status: 'Preparing',
-    target: 'Target: Jan 2027',
+    icon: FaAws,
+    examCode: 'DVA-C02',
+    score: 960,
     description:
-      'Actively preparing for the Developer Associate exam — cloud-native development with Lambda, API Gateway, DynamoDB, S3, IAM, CI/CD, and secure serverless patterns. Exam not yet taken.',
+      'Developing, securing, deploying, and troubleshooting applications on AWS.',
     topics: ['Lambda', 'API Gateway', 'DynamoDB', 'S3', 'CloudFormation', 'CI/CD'],
   },
   {
-    title: 'AWS Certified AI Practitioner',
-    provider: 'Amazon Web Services',
-    status: 'Preparing',
-    target: 'Target: Jan 2027',
+    title: 'Microsoft Certified: Azure AI Fundamentals',
+    provider: 'Microsoft',
+    icon: FaMicrosoft,
+    examCode: 'AI-901',
+    score: 966,
     description:
-      'Studying for the AI Practitioner (associate-level) exam — AWS AI/ML services including Bedrock, SageMaker foundations, and responsible AI patterns. Exam not yet taken.',
-    topics: ['Amazon Bedrock', 'SageMaker', 'AI/ML on AWS', 'Responsible AI'],
+      'Foundational AI concepts and building AI applications and agents with Microsoft Foundry.',
+    topics: ['Microsoft Foundry', 'Generative AI', 'Computer Vision', 'Responsible AI'],
   },
 ]
 
@@ -108,7 +110,7 @@ const Education = () => {
           transition={{ delay: 0.2, duration: 0.6, ease }}
           className="mb-5 font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-noir-cream/75"
         >
-          AWS certifications — preparing
+          Certifications
         </motion.p>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -127,13 +129,15 @@ const Education = () => {
             >
               <div className="mb-4 flex items-start justify-between gap-3">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#38bdf8]/25 bg-[#38bdf8]/10 transition-colors group-hover:border-[#38bdf8]/50 group-hover:bg-[#38bdf8]/15">
-                  <FaAws className="text-xl text-[#38bdf8]" />
+                  <cert.icon className="text-xl text-[#38bdf8]" />
                 </div>
                 <div className="flex flex-col items-end gap-1.5">
                   <span className="rounded-full border border-[#38bdf8]/35 bg-[#38bdf8]/10 px-3 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-wider text-[#7dd3fc]">
-                    {cert.status}
+                    Passed
                   </span>
-                  <span className="font-sans text-[10px] font-medium text-noir-muted">{cert.target}</span>
+                  <span className="font-sans text-xs font-medium text-noir-muted">
+                    {cert.examCode} · Score {cert.score}
+                  </span>
                 </div>
               </div>
 
