@@ -18,11 +18,11 @@ import {
   SiSentry,
   SiTailwindcss,
 } from 'react-icons/si'
-import { FaBrain, FaCube, FaServer, FaTools, FaRocket, FaCheckCircle } from 'react-icons/fa'
+import { FaAws, FaBrain, FaCube, FaMicrosoft, FaServer, FaTools, FaRocket, FaCheckCircle } from 'react-icons/fa'
 
 const Skills = () => {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: false, amount: 0.2 })
+  const isInView = useInView(ref, { once: true, amount: 'some' })
 
   const buckets = [
     {
@@ -93,6 +93,32 @@ const Skills = () => {
         Postman: SiPostman,
         'Git / GitHub': SiGithub,
       },
+    },
+    {
+      title: 'AWS Cloud & Application Development',
+      icon: FaAws,
+      chips: [
+        { name: 'AWS Lambda & API Gateway', detail: 'Serverless compute and APIs' },
+        { name: 'AWS SAM', detail: 'Build and deploy serverless applications' },
+        { name: 'Amazon EC2', detail: 'Virtual servers and compute instances' },
+        { name: 'AWS Elastic Beanstalk', detail: 'Managed web application deployment' },
+        { name: 'Amazon VPC', detail: 'Subnets, routing, and security groups' },
+        { name: 'Amazon S3 & CloudFront', detail: 'Object storage and content delivery' },
+        { name: 'Amazon DynamoDB', detail: 'Managed NoSQL databases' },
+        { name: 'Amazon RDS & Aurora', detail: 'Managed relational databases' },
+        { name: 'AWS IAM', detail: 'Roles and least-privilege access' },
+        { name: 'Amazon CloudWatch', detail: 'Application logs and metrics' },
+      ],
+    },
+    {
+      title: 'Azure AI Fundamentals',
+      icon: FaMicrosoft,
+      chips: [
+        { name: 'Microsoft Foundry', detail: 'Model deployment and AI application development' },
+        { name: 'Responsible AI', detail: 'Fairness, privacy, and reliability' },
+        { name: 'Computer Vision', detail: 'Image analysis and multimodal inputs' },
+        { name: 'Azure Speech', detail: 'Speech recognition and synthesis' },
+      ],
     },
   ]
 
