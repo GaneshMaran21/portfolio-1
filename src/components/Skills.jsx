@@ -15,10 +15,11 @@ import {
   SiPostman,
   SiRedis,
   SiAmazonaws,
+  SiMicrosoftazure,
   SiSentry,
   SiTailwindcss,
 } from 'react-icons/si'
-import { FaAws, FaBrain, FaCube, FaMicrosoft, FaServer, FaTools, FaRocket, FaCheckCircle } from 'react-icons/fa'
+import { FaBrain, FaCube, FaServer, FaTools, FaRocket, FaCheckCircle } from 'react-icons/fa'
 
 const Skills = () => {
   const ref = useRef(null)
@@ -96,23 +97,19 @@ const Skills = () => {
     },
     {
       title: 'AWS Cloud & Application Development',
-      icon: FaAws,
+      icon: SiAmazonaws,
+      chipIcon: SiAmazonaws,
       chips: [
-        { name: 'AWS Lambda & API Gateway', detail: 'Serverless compute and APIs' },
-        { name: 'AWS SAM', detail: 'Build and deploy serverless applications' },
-        { name: 'Amazon EC2', detail: 'Virtual servers and compute instances' },
-        { name: 'AWS Elastic Beanstalk', detail: 'Managed web application deployment' },
-        { name: 'Amazon VPC', detail: 'Subnets, routing, and security groups' },
-        { name: 'Amazon S3 & CloudFront', detail: 'Object storage and content delivery' },
-        { name: 'Amazon DynamoDB', detail: 'Managed NoSQL databases' },
-        { name: 'Amazon RDS & Aurora', detail: 'Managed relational databases' },
-        { name: 'AWS IAM', detail: 'Roles and least-privilege access' },
-        { name: 'Amazon CloudWatch', detail: 'Application logs and metrics' },
+        { name: 'Compute & Deployment', detail: 'Lambda, API Gateway, AWS SAM, EC2, Elastic Beanstalk' },
+        { name: 'Networking & Content Delivery', detail: 'VPC, CloudFront' },
+        { name: 'Storage & Databases', detail: 'S3, DynamoDB, RDS, Aurora' },
+        { name: 'Security & Monitoring', detail: 'IAM, CloudWatch' },
       ],
     },
     {
       title: 'Azure AI Fundamentals',
-      icon: FaMicrosoft,
+      icon: SiMicrosoftazure,
+      chipIcon: SiMicrosoftazure,
       chips: [
         { name: 'Microsoft Foundry', detail: 'Model deployment and AI application development' },
         { name: 'Responsible AI', detail: 'Fairness, privacy, and reliability' },
@@ -179,7 +176,7 @@ const Skills = () => {
 
                 <div className="grid grid-cols-1 gap-3">
                   {b.chips.map((c, chipIdx) => {
-                    const IconChip = techIcons[c.name]
+                    const IconChip = techIcons[c.name] || b.chipIcon || FaTools
                     return (
                       <motion.div
                         key={c.name}
@@ -200,7 +197,7 @@ const Skills = () => {
                           transition={{ type: 'spring', stiffness: 400, damping: 18 }}
                           className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#38bdf8]/20 bg-[#38bdf8]/6 text-[#38bdf8] transition-colors duration-300 group-hover:border-[#38bdf8]/50 group-hover:bg-[#38bdf8]/15 group-hover:shadow-[0_0_14px_rgba(56,189,248,0.25)]"
                         >
-                          {IconChip ? <IconChip className="text-sm" /> : <FaTools className="text-sm" />}
+                          <IconChip className="text-sm" aria-hidden="true" />
                         </motion.div>
                         <div className="min-w-0">
                           <div className="font-sans text-sm font-semibold text-noir-cream transition-colors duration-300 group-hover:text-[#7dd3fc]">
