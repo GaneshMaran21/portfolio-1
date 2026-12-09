@@ -10,12 +10,11 @@ const experiences = [
     period: 'Feb 2026 – Present',
     current: true,
     summary:
-      'Building and extending a stats platform with production APIs, while leading an in-house Cursor-style AI assistant powered by AWS Bedrock, custom MCP servers, REST APIs, and database-backed context.',
+      'Develop APIs for an analytics platform and build tools for an internal assistant powered by Amazon Bedrock.',
     bullets: [
-      'Designed and shipped APIs for a stats / analytics platform used in real product workflows',
-      'Building a Cursor-like internal chatbot with AWS Bedrock for LLM inference',
-      'Implemented MCP servers and tool APIs so the assistant can act on real systems',
-      'Integrated APIs and database layers for context, persistence, and reliable responses',
+      'Designed and shipped REST endpoints for analytics workflows.',
+      'Implemented MCP servers and APIs that let the assistant access application data.',
+      'Connected the assistant to database-backed context and persistence.',
     ],
     technologies: [
       'AWS Bedrock',
@@ -34,11 +33,10 @@ const experiences = [
     period: 'Aug 2025 – Jan 2026',
     current: false,
     summary:
-      'Built a cross-platform ERP system for construction management, enabling real-time project tracking and operational efficiency across web and mobile.',
+      'Built web and mobile features for a construction ERP system.',
     bullets: [
-      'Delivered ERP features with React, React Native, NestJS, and MongoDB',
-      'Shipped production-ready workflows for project tracking and operations',
-      'Worked end-to-end across UI, APIs, and data modeling',
+      'Implemented project-tracking workflows in React and React Native.',
+      'Worked across NestJS APIs and MongoDB data models to support those workflows.',
     ],
     technologies: ['React', 'React Native', 'NestJS', 'MongoDB', 'TypeScript'],
   },
@@ -48,11 +46,10 @@ const experiences = [
     period: 'Jan 2025 – Aug 2025',
     current: false,
     summary:
-      'Developed and maintained a hotel and flight booking platform across web and mobile, with real-time availability and a focus on smooth booking UX.',
+      'Developed and maintained web and mobile features for hotel and flight booking.',
     bullets: [
-      'Built responsive booking experiences with React and React Native',
-      'Engineered UI with Mantine and managed state with Redux Toolkit',
-      'Integrated APIs for live hotel and flight availability updates',
+      'Built booking interfaces with React, React Native, and Mantine, with Redux Toolkit for client state.',
+      'Integrated APIs that show live hotel and flight availability.',
     ],
     technologies: [
       'React',
@@ -98,7 +95,7 @@ const Experience = () => {
           transition={{ delay: 0.08, duration: 0.7, ease }}
           className="mb-12 font-sans text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[0.95] tracking-tight text-white"
         >
-          Experience <span className="text-[#38bdf8]">& Impact</span>
+          Work <span className="text-[#38bdf8]">Experience</span>
         </motion.h2>
 
         <div className="relative space-y-8 pl-2 md:pl-0">

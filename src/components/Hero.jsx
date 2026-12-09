@@ -4,15 +4,6 @@ import { FaGithub, FaLinkedin, FaEnvelope, FaPhone, FaWhatsapp, FaArrowDown } fr
 
 const profileImage = '/profile-newimage.PNG'
 
-const roles = [
-  'AI / LLM Engineer',
-  'Full Stack Developer',
-  'MCP Server Builder',
-  'Agentic Systems Engineer',
-  'LLM Tooling Engineer',
-  'AI Integration Engineer',
-]
-
 const socialLinks = [
   { icon: FaGithub, href: 'https://github.com/GaneshMaran21', label: 'GitHub' },
   { icon: FaLinkedin, href: 'https://linkedin.com/in/ganesh-s-b362b733a', label: 'LinkedIn' },
@@ -23,56 +14,10 @@ const socialLinks = [
 
 const springSoft = { stiffness: 80, damping: 22, mass: 0.6 }
 
-const TYPE_MS = 55
-const DELETE_MS = 32
-const HOLD_MS = 1600
-const GAP_MS = 350
-
-function useTypewriter(words, enabled = true) {
-  const [text, setText] = useState('')
-  const [wordIndex, setWordIndex] = useState(0)
-  const [deleting, setDeleting] = useState(false)
-
-  useEffect(() => {
-    if (!enabled) {
-      setText(words[0] || '')
-      return undefined
-    }
-
-    const current = words[wordIndex] || ''
-    let timer
-
-    if (!deleting && text === current) {
-      timer = setTimeout(() => setDeleting(true), HOLD_MS)
-    } else if (deleting && text === '') {
-      timer = setTimeout(() => {
-        setDeleting(false)
-        setWordIndex((i) => (i + 1) % words.length)
-      }, GAP_MS)
-    } else {
-      timer = setTimeout(
-        () => {
-          setText((prev) =>
-            deleting ? current.slice(0, prev.length - 1) : current.slice(0, prev.length + 1)
-          )
-        },
-        deleting ? DELETE_MS : TYPE_MS
-      )
-    }
-
-    return () => clearTimeout(timer)
-  }, [text, deleting, wordIndex, words, enabled])
-
-  return text
-}
-
 const Hero = () => {
   const sectionRef = useRef(null)
   const portraitRef = useRef(null)
   const [tiltEnabled, setTiltEnabled] = useState(false)
-  const [typeEnabled, setTypeEnabled] = useState(true)
-
-  const typedRole = useTypewriter(roles, typeEnabled)
 
   const tiltX = useMotionValue(0)
   const tiltY = useMotionValue(0)
@@ -83,7 +28,6 @@ const Hero = () => {
     const finePointer = window.matchMedia('(pointer: fine)').matches
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setTiltEnabled(finePointer && !reduceMotion)
-    setTypeEnabled(!reduceMotion)
   }, [])
 
   useEffect(() => {
@@ -154,7 +98,7 @@ const Hero = () => {
               transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
               className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-300"
             >
-              Available for AI & LLM work
+              Open to engineering roles
             </motion.span>
           </motion.div>
 
@@ -165,16 +109,9 @@ const Hero = () => {
             </span>
           </h1>
 
-          <h2
-            className="mt-5 flex min-h-[2.75rem] items-center font-sans text-[clamp(1.35rem,3.2vw,2.15rem)] font-extrabold leading-[1.2] tracking-tight text-[#38bdf8] sm:min-h-[3.25rem]"
-            aria-live="polite"
-          >
-            <span>{typedRole}</span>
-            <span
-              className="ml-1 inline-block h-[0.9em] w-[3px] shrink-0 animate-pulse bg-[#38bdf8]"
-              aria-hidden
-            />
-          </h2>
+          <p className="mt-5 font-sans text-[clamp(1.35rem,3.2vw,2.15rem)] font-extrabold leading-tight text-[#38bdf8]">
+            Full-Stack AI Engineer
+          </p>
 
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -182,7 +119,7 @@ const Hero = () => {
             transition={{ delay: 0.35, duration: 0.7 }}
             className="mt-5 max-w-md font-sans text-base leading-relaxed text-noir-cream/80 md:text-lg"
           >
-            Building MCP servers, agent workflows, and LLM-powered tools — wiring models to real systems with clean, production-ready integrations.
+            I build web and mobile products and connect language models to APIs, data, and tools through the Model Context Protocol (MCP).
           </motion.p>
 
           <motion.div
@@ -196,15 +133,15 @@ const Hero = () => {
               onClick={() => scrollTo('projects')}
               className="rounded-full bg-gradient-to-r from-ice to-steel px-6 py-3 font-sans text-sm font-semibold tracking-wide text-noir-bg shadow-[0_0_28px_rgba(125,211,252,0.28)] transition hover:brightness-110"
             >
-              View work
+              View projects
             </button>
-            <button
-              type="button"
-              onClick={() => scrollTo('contact')}
+            <a
+              href="/resume/Ganesh_Kumaran_Resume.pdf"
+              download
               className="rounded-full border border-ice/35 px-6 py-3 font-sans text-sm font-medium tracking-wide text-noir-cream transition hover:border-ice/60 hover:bg-ice/10"
             >
-              Contact
-            </button>
+              Download résumé
+            </a>
           </motion.div>
 
           <motion.div
@@ -288,9 +225,9 @@ const Hero = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1, duration: 0.8 }}
-        onClick={() => scrollTo('about')}
+        onClick={() => scrollTo('projects')}
         className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 font-sans text-[11px] uppercase tracking-[0.28em] text-noir-muted transition hover:text-ice"
-        aria-label="Scroll to about"
+        aria-label="Scroll to projects"
       >
         <span>Scroll</span>
         <motion.span

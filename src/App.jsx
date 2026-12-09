@@ -14,7 +14,7 @@ function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'experience', 'projects', 'education', 'contact']
+      const sections = ['home', 'projects', 'experience', 'about', 'skills', 'education', 'contact']
       const scrollPosition = window.scrollY + 200
 
       for (const section of sections) {
@@ -37,13 +37,15 @@ function App() {
     <div className="min-h-screen">
       <CursorFx />
       <Navbar activeSection={activeSection} />
-      <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Education />
-      <Contact />
+      <main>
+        <Hero />
+        <Projects />
+        <Experience />
+        <About />
+        <Skills />
+        <Education />
+        <Contact />
+      </main>
     </div>
   )
 }

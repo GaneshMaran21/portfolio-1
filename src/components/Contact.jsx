@@ -112,8 +112,8 @@ const Contact = () => {
           >
             <h3 className="mb-4 font-sans text-2xl font-bold text-white">Let&apos;s Connect</h3>
             <p className="mb-8 font-sans text-[0.98rem] leading-relaxed text-noir-muted">
-              Open to AI/LLM engineering roles, full-stack product work, and collaborations on MCP
-              servers, agent systems, and production LLM integrations.
+              I’m open to full-stack and applied AI engineering roles. Email me if you’d like
+              to discuss a role or see a project walkthrough.
             </p>
 
             <div className="mb-8 space-y-3">
@@ -136,7 +136,7 @@ const Contact = () => {
             </div>
 
             <motion.a
-              href="/resume/Ganesh_Kumaran_Resume_2026.pdf"
+              href="/resume/Ganesh_Kumaran_Resume.pdf"
               download="Ganesh_Kumaran_Resume.pdf"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
