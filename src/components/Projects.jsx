@@ -13,38 +13,37 @@ import {
 
 const ease = [0.22, 1, 0.36, 1]
 
-const CRICKET_LIVE = import.meta.env.VITE_CRICKET_LIVE_URL ?? ''
-const CRICKET_VIDEO = import.meta.env.VITE_CRICKET_VIDEO_URL ?? ''
+const POCKET_WORKBENCH_VIDEO =
+  'https://github.com/GaneshMaran21/portfolio-1/releases/download/v2.0.2/pocket-workbench-live-demo.mp4'
 const CHATBOT_VIDEO = import.meta.env.VITE_CHATBOT_VIDEO_URL ?? ''
 const EXPENSE_VIDEO = import.meta.env.VITE_EXPENSE_VIDEO_URL ?? ''
 const EXPENSE_APK = import.meta.env.VITE_EXPENSE_APK_URL ?? ''
 
 const projects = [
   {
-    id: 'cricket-insights',
-    title: 'Cricket Insights Chatbot',
-    badge: 'Live product',
+    id: 'pocket-workbench',
+    title: 'Pocket Workbench for Android',
+    badge: 'Personal project',
     icon: FaRobot,
     summary:
-      'AI cricket analytics chatbot that turns natural-language questions into interactive data pages — not plain text replies. AWS Bedrock orchestrates multi-step MCP tool calls against a NestJS API and PostgreSQL cricket dataset.',
+      'An independent Android development preview that brings a bundled Codex runtime, project workspaces, and a native code editor to a phone.',
     highlights: [
-      'Generative UI renders player duels, scorecards, Manhattan charts, and leaderboards',
-      '39 MCP tools with deterministic hydration so stats stay grounded in real data',
-      'Auth0-backed chat history persists full generative page JSON',
+      'Native chat, searchable local history, and isolated project workspaces',
+      'Codex diagnoses failing tests and presents diffs for approval before editing',
+      'Tabbed code editor with syntax highlighting, search, and undo',
+      'Local task runner with live logs and in-app web previews',
     ],
     technologies: [
-      'AWS Bedrock',
-      'MCP',
-      'Next.js',
-      'NestJS',
-      'PostgreSQL',
-      'Auth0',
-      'TypeScript',
-      'Generative UI',
+      'Kotlin',
+      'Jetpack Compose',
+      'Android',
+      'Codex App Server',
+      'JSON-RPC',
+      'WebView',
     ],
-    video: CRICKET_VIDEO,
-    liveUrl: CRICKET_LIVE,
-    githubUrl: null,
+    video: POCKET_WORKBENCH_VIDEO,
+    liveUrl: null,
+    githubUrl: 'https://github.com/GaneshMaran21/Pocket-Workbench',
     githubBackend: null,
     downloadUrl: null,
   },
