@@ -28,12 +28,11 @@ const projects = [
     badge: 'Personal project',
     icon: FaRobot,
     summary:
-      'An independent Android development preview that brings a bundled Codex runtime, project workspaces, and a native code editor to a phone.',
+      'I built a native Android workspace that bundles the Codex runtime and lets developers review proposed changes, edit files, and run project tasks from a phone.',
     highlights: [
-      'Native chat, searchable local history, and isolated project workspaces',
-      'Codex diagnoses failing tests and presents diffs for approval before editing',
-      'Tabbed code editor with syntax highlighting, search, and undo',
-      'Local task runner with live logs and in-app web previews',
+      'Connected Jetpack Compose to Codex App Server over JSON-RPC.',
+      'Added isolated workspaces, local history, a tabbed editor, and a task runner.',
+      'Recorded a live emulator test: Codex diagnosed a failing shell test, proposed a one-line diff, and passed both cases after approval.',
     ],
     technologies: [
       'Kotlin',
@@ -44,6 +43,8 @@ const projects = [
       'WebView',
     ],
     video: POCKET_WORKBENCH_VIDEO,
+    videoCaption: '0.2 preview · Live debugging, diff approval, and settings',
+    portraitVideo: true,
     liveUrl: null,
     githubUrl: 'https://github.com/GaneshMaran21/Pocket-Workbench',
     githubBackend: null,
@@ -84,7 +85,7 @@ const projects = [
     badge: 'Open source',
     icon: FaMobileAlt,
     summary:
-      'Full-stack mobile expense tracker built with Expo and NestJS. Track spending, set category budgets, view analytics and forecasts, and get scheduled reminders — open source and free for family and friends.',
+      'An open-source mobile app for tracking expenses, setting category budgets, and getting recurring reminders.',
     highlights: [
       'Cross-platform Expo app with Redux Saga and secure JWT auth',
       'NestJS API on Render with MongoDB, Swagger, and cron notifications',
@@ -112,7 +113,7 @@ const projects = [
     badge: 'Python / IR',
     icon: FaChartLine,
     summary:
-      'Hybrid, trap-aware candidate ranking system for a 100K-profile adversarial recruiting dataset. Surfaces genuine Senior AI Engineer profiles while penalizing keyword stuffers, recycled CVs, and honeypot records.',
+      'A hackathon project that ranks 100,000 candidate profiles for a senior AI engineering role. It combines semantic and keyword retrieval with penalties for suspicious records.',
     highlights: [
       'Offline MiniLM embeddings + BM25 hybrid retrieval against the job description',
       'Trap penalties for title mismatches, recycled blocks, and impossible records',
@@ -130,6 +131,7 @@ const projects = [
       'Information Retrieval',
     ],
     video: null,
+    showPipeline: true,
     liveUrl: null,
     githubUrl: 'https://github.com/GaneshMaran21/Hackathon_candidate_ranker',
     githubBackend: null,
@@ -137,7 +139,7 @@ const projects = [
   },
 ]
 
-const ProjectVideo = ({ src, title }) => {
+const ProjectVideo = ({ src, title, caption = 'Demo recording', portrait }) => {
   if (!src) return null
 
   return (
@@ -148,13 +150,13 @@ const ProjectVideo = ({ src, title }) => {
           controls
           playsInline
           preload="metadata"
-          className="aspect-video w-full max-h-[220px] object-contain bg-black/60"
+          className={`w-full bg-black/60 object-contain ${portrait ? 'h-[min(60vh,28rem)]' : 'aspect-video max-h-[220px]'}`}
           aria-label={`${title} demo video`}
         >
           Your browser does not support the video tag.
         </video>
       </div>
-      <p className="mt-2 font-sans text-[11px] text-noir-muted">Demo recording</p>
+      <p className="mt-2 font-sans text-[11px] text-noir-muted">{caption}</p>
     </div>
   )
 }
@@ -235,13 +237,20 @@ const Projects = () => {
                   reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'
                 }`}
               >
-                <div className="flex shrink-0 justify-center lg:w-[38%]">
-                  {project.video ? (
-                    <ProjectVideo src={project.video} title={project.title} />
-                  ) : (
-                    <PipelinePanel title={project.title} />
-                  )}
-                </div>
+                {(project.video || project.showPipeline) && (
+                  <div className="flex shrink-0 justify-center lg:w-[38%]">
+                    {project.video ? (
+                      <ProjectVideo
+                        src={project.video}
+                        title={project.title}
+                        caption={project.videoCaption}
+                        portrait={project.portraitVideo}
+                      />
+                    ) : (
+                      <PipelinePanel title={project.title} />
+                    )}
+                  </div>
+                )}
 
                 <motion.div
                   whileHover={{

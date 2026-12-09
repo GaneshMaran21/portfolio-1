@@ -10,7 +10,6 @@ import {
   SiMongodb,
   SiMysql,
   SiRedux,
-  SiGit,
   SiGithub,
   SiPostman,
   SiRedis,
@@ -19,7 +18,7 @@ import {
   SiSentry,
   SiTailwindcss,
 } from 'react-icons/si'
-import { FaBrain, FaCube, FaServer, FaTools, FaRocket, FaCheckCircle } from 'react-icons/fa'
+import { FaBrain, FaCube, FaServer, FaTools, FaRocket } from 'react-icons/fa'
 
 const Skills = () => {
   const ref = useRef(null)
@@ -30,36 +29,36 @@ const Skills = () => {
       title: 'LLM & Agent Systems',
       icon: FaBrain,
       chips: [
-        { name: 'LLM Integration', detail: 'Tooling + reliability' },
-        { name: 'Agentic Workflows', detail: 'Multi-step reasoning' },
-        { name: 'Tool Calling', detail: 'Models that act' },
-        { name: 'Context Orchestration', detail: 'Good prompts, real context' },
+        { name: 'LLM Integration', detail: 'Model APIs and tool integrations' },
+        { name: 'Agentic Workflows', detail: 'Planning and tool execution' },
+        { name: 'Tool Calling', detail: 'Structured tool inputs and outputs' },
+        { name: 'Context Orchestration', detail: 'Conversation history and retrieved data' },
       ],
     },
     {
       title: 'MCP Tool Servers',
       icon: FaServer,
       chips: [
-        { name: 'MCP Servers', detail: 'Built & published' },
-        { name: 'Dynamic Tools', detail: 'Composable providers' },
-        { name: 'Agent Tooling', detail: 'Runtime-ready capabilities' },
-        { name: 'Integration Contracts', detail: 'Predictable interfaces' },
+        { name: 'MCP Servers', detail: 'Model Context Protocol implementations' },
+        { name: 'Dynamic Tools', detail: 'Tools registered from multiple providers' },
+        { name: 'Agent Tooling', detail: 'Tool registration and execution' },
+        { name: 'Integration Contracts', detail: 'Typed inputs and response schemas' },
       ],
     },
     {
       title: 'Product Engineering',
       icon: FaCube,
       chips: [
-        { name: 'React', detail: 'Interfaces that ship' },
-        { name: 'React Native', detail: 'Cross-platform UX' },
-        { name: 'TypeScript', detail: 'Maintainable systems' },
+        { name: 'React', detail: 'Web interfaces' },
+        { name: 'React Native', detail: 'Cross-platform mobile apps' },
+        { name: 'TypeScript', detail: 'Typed frontend and backend code' },
         { name: 'NestJS', detail: 'Backend architecture' },
         { name: 'Node.js', detail: 'Production services' },
         { name: 'MongoDB', detail: 'Data modeling' },
         { name: 'SQL', detail: 'Query + reporting' },
         { name: 'REST APIs', detail: 'Clean endpoints' },
-        { name: 'Redux', detail: 'State at scale' },
-        { name: 'Tailwind CSS', detail: 'Fast UI delivery' },
+        { name: 'Redux', detail: 'Client state management' },
+        { name: 'Tailwind CSS', detail: 'Utility-first styling' },
       ],
       techIcons: {
         React: SiReact,
@@ -85,7 +84,6 @@ const Skills = () => {
         { name: 'Redis', detail: 'Caching + queues' },
         { name: 'Postman', detail: 'API verification' },
         { name: 'Git / GitHub', detail: 'Collaboration' },
-        { name: 'Production-minded', detail: 'Reliability-first' },
       ],
       techIcons: {
         AWS: SiAmazonaws,
@@ -119,13 +117,6 @@ const Skills = () => {
     },
   ]
 
-  const softSkills = [
-    'System design mindset',
-    'Evaluation & debugging',
-    'Clean integration work',
-    'Communication with product teams',
-  ]
-
   return (
     <section id="skills" className="relative min-h-screen py-24 px-6 bg-noir-bg overflow-hidden">
       <div className="pointer-events-none absolute -top-40 right-0 h-[520px] w-[520px] opacity-[0.05]" aria-hidden>
@@ -148,7 +139,7 @@ const Skills = () => {
           transition={{ delay: 0.1, duration: 0.7 }}
           className="font-sans text-[clamp(2.3rem,4.4vw,3.4rem)] font-bold leading-[0.95] tracking-tight text-white mb-10"
         >
-          Skills & Capabilities <span className="text-ice">at scale</span>
+          Technical <span className="text-ice">Skills</span>
         </motion.h2>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
@@ -222,36 +213,6 @@ const Skills = () => {
           })}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-          transition={{ delay: 0.18, duration: 0.65 }}
-          className="mt-10"
-        >
-          <p className="mb-4 font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-noir-cream/70">
-            How I work
-          </p>
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
-            {softSkills.map((s, i) => (
-              <motion.div
-                key={s}
-                initial={{ opacity: 0, x: -8 }}
-                animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -8 }}
-                transition={{ delay: 0.22 + i * 0.06, duration: 0.45 }}
-                className="flex items-center gap-2.5"
-              >
-                <FaCheckCircle className="shrink-0 text-sm text-[#38bdf8]/80" />
-                <span className="font-sans text-sm text-noir-cream/90">{s}</span>
-                {i < softSkills.length - 1 && (
-                  <span
-                    className="ml-3 hidden h-1 w-1 rounded-full bg-[#38bdf8]/40 sm:inline-block"
-                    aria-hidden
-                  />
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   )

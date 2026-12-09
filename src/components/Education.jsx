@@ -21,6 +21,8 @@ const certifications = [
     icon: FaAws,
     examCode: 'DVA-C02',
     score: 960,
+    credentialPlatform: 'Credly',
+    credentialUrl: 'https://www.credly.com/badges/7a66df65-8db6-4b13-b12b-b5c15c680b6b/public_url',
     description:
       'Developing, securing, deploying, and troubleshooting applications on AWS.',
     topics: ['Lambda', 'API Gateway', 'DynamoDB', 'S3', 'CloudFormation', 'CI/CD'],
@@ -31,6 +33,8 @@ const certifications = [
     icon: FaMicrosoft,
     examCode: 'AI-901',
     score: 966,
+    credentialPlatform: 'Microsoft Learn',
+    credentialUrl: 'https://learn.microsoft.com/api/credentials/share/en-us/GaneshS-0459/8E62C3A78FBBB275?sharingId=1B6B3697A3EF6300',
     description:
       'Foundational AI concepts and building AI applications and agents with Microsoft Foundry.',
     topics: ['Microsoft Foundry', 'Generative AI', 'Computer Vision', 'Responsible AI'],
@@ -157,6 +161,16 @@ const Education = () => {
                   </span>
                 ))}
               </div>
+              {cert.credentialUrl && (
+                <a
+                  href={cert.credentialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex rounded-full border border-[#38bdf8]/35 px-4 py-2 text-sm font-semibold text-[#7dd3fc] hover:bg-[#38bdf8]/10"
+                >
+                  Verify credential on {cert.credentialPlatform}
+                </a>
+              )}
             </motion.article>
           ))}
         </div>
