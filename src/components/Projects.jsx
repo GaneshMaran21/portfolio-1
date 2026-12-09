@@ -14,7 +14,7 @@ import {
 const ease = [0.22, 1, 0.36, 1]
 
 const POCKET_WORKBENCH_VIDEO =
-  'https://github.com/GaneshMaran21/portfolio-1/releases/download/v2.0.2/pocket-workbench-demo.mp4'
+  'https://github.com/GaneshMaran21/portfolio-1/releases/download/v2.0.2/pocket-workbench-live-demo.mp4'
 const CHATBOT_VIDEO = import.meta.env.VITE_CHATBOT_VIDEO_URL ?? ''
 const EXPENSE_VIDEO = import.meta.env.VITE_EXPENSE_VIDEO_URL ?? ''
 const EXPENSE_APK = import.meta.env.VITE_EXPENSE_APK_URL ?? ''
@@ -29,6 +29,7 @@ const projects = [
       'An independent Android development preview that brings a bundled Codex runtime, project workspaces, and a native code editor to a phone.',
     highlights: [
       'Native chat, searchable local history, and isolated project workspaces',
+      'Codex diagnoses failing tests and presents diffs for approval before editing',
       'Tabbed code editor with syntax highlighting, search, and undo',
       'Local task runner with live logs and in-app web previews',
     ],
