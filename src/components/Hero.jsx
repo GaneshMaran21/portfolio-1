@@ -140,7 +140,7 @@ const Hero = () => {
               download
               className="rounded-full border border-ice/35 px-6 py-3 font-sans text-sm font-medium tracking-wide text-noir-cream transition hover:border-ice/60 hover:bg-ice/10"
             >
-              Download résumé
+              Download Resume
             </a>
           </motion.div>
 
