@@ -15,6 +15,8 @@ const ease = [0.22, 1, 0.36, 1]
 
 const POCKET_WORKBENCH_VIDEO =
   'https://github.com/GaneshMaran21/portfolio-1/releases/download/v2.0.2/pocket-workbench-live-demo.mp4'
+const POCKET_WORKBENCH_APK =
+  'https://github.com/GaneshMaran21/Pocket-Workbench/releases/download/v1.0.0/Pocket-Workbench-0.1-arm64.apk'
 const CHATBOT_VIDEO = import.meta.env.VITE_CHATBOT_VIDEO_URL ?? ''
 const EXPENSE_VIDEO = import.meta.env.VITE_EXPENSE_VIDEO_URL ?? ''
 const EXPENSE_APK = import.meta.env.VITE_EXPENSE_APK_URL ?? ''
@@ -45,7 +47,8 @@ const projects = [
     liveUrl: null,
     githubUrl: 'https://github.com/GaneshMaran21/Pocket-Workbench',
     githubBackend: null,
-    downloadUrl: null,
+    downloadUrl: POCKET_WORKBENCH_APK,
+    downloadLabel: 'Download APK (0.1 preview, ARM64)',
   },
   {
     id: 'sst-cloud-assistant',
@@ -316,7 +319,7 @@ const Projects = () => {
                         className="inline-flex items-center gap-2 rounded-full border border-[#38bdf8]/35 bg-[#38bdf8]/10 px-5 py-2.5 font-sans text-sm font-semibold text-[#7dd3fc] transition hover:border-[#38bdf8]/55 hover:bg-[#38bdf8]/18"
                       >
                         <FaDownload className="text-xs" />
-                        Download APK
+                        {project.downloadLabel ?? 'Download APK'}
                       </motion.a>
                     )}
                     {project.githubUrl && (
